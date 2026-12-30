@@ -45,7 +45,7 @@ body:has(#pview:not([hidden])) .back{display:inline-flex}
 .cover{position:relative;min-height:min(88vh,860px);display:flex;flex-direction:column;justify-content:flex-start;padding:88px 28px 28px;gap:0;color:#fff;background:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.42)),url(bg.jpg) center/cover no-repeat}
 .cover .mute{color:rgba(255,255,255,.82)}
 .fishes{position:absolute;left:auto;right:clamp(28px,6vw,96px);top:calc(88px + clamp(60px,14vw,184px)*.92);transform:translateY(-50%);width:min(19vw,250px);aspect-ratio:1834/1203;pointer-events:none;z-index:0}
-.fishes img{position:absolute;height:auto;display:block;animation-timing-function:ease-in-out;animation-iteration-count:infinite;filter:brightness(0) saturate(100%) invert(84%) sepia(38%) saturate(1200%) hue-rotate(176deg) brightness(101%)}
+.fishes img{position:absolute;height:auto;display:block;animation-timing-function:ease-in-out;animation-iteration-count:infinite;}
 .fish-a{left:33.3%;top:0;width:66.7%;animation:swimA 5.5s}
 .fish-b{left:0;top:40.7%;width:61.2%;animation:swimB 6.5s}
 @keyframes swimA{0%{transform:translate(0,0) skewY(0deg)}25%{transform:translate(-12px,-6px) skewY(4deg)}50%{transform:translate(-24px,0) skewY(0deg)}75%{transform:translate(-12px,6px) skewY(-4deg)}100%{transform:translate(0,0) skewY(0deg)}}
@@ -272,7 +272,7 @@ footer{border-top:1px solid var(--line);padding:24px 28px 40px;display:flex;just
 
 <!-- landing 1: capa -->
 <header class="cover" id="inicio">
-  <div class="fishes" aria-hidden="true"><img class="fish-a" src="fish-a.png" alt=""><img class="fish-b" src="fish-b.png" alt=""></div>
+  <div class="fishes" aria-hidden="true"><img class="fish-a" src="fish-a.svg" alt=""><img class="fish-b" src="fish-b.svg" alt=""></div>
   <div class="hero"><div class="name"><span>Isis</span><span>Lopes</span></div>
     <div class="info"><span>Designer Gráfica</span><span>residente no Rio de Janeiro</span></div></div>
   
@@ -281,7 +281,7 @@ footer{border-top:1px solid var(--line);padding:24px 28px 40px;display:flex;just
 </header>
 
 <!-- landing 2: currículo -->
-<section class="cv closed" id="curriculo" aria-label="Sobre">
+<section class="cv" id="curriculo" aria-label="Sobre">
   <div>
     <div class="portrait"><img src="profile8.jpg" alt="Retrato de Isis Lopes em preto e branco"></div>
     
@@ -663,8 +663,6 @@ car.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft'){e.preventDefault();q
 qCount();
 const bar=document.querySelector('.bar'), cvTop=()=>document.querySelector('.cover').offsetHeight-60;
 const fishesEl=document.querySelector('.fishes');
-let cvAuto=false;
-window.addEventListener('scroll',()=>{ if(!cvAuto && window.scrollY>cvTop()){ cvAuto=true; cvEl.classList.remove('closed'); } },{passive:true});
 window.addEventListener('scroll',()=>{bar.classList.toggle('past',window.scrollY>cvTop());fishesEl.classList.toggle('past',document.querySelector('.cover').getBoundingClientRect().bottom<=fishesEl.getBoundingClientRect().top);},{passive:true});
 </script>
 </body>
