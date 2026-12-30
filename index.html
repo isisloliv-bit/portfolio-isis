@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio isis</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%9F%3C/text%3E%3C/svg%3E">
+<meta name="claude:search" content="Portfólio de uma designer gráfica e ilustradora do Rio de Janeiro em formato de landing pages: capa com nome em caixa-alta, currículo com retrato em preto e branco e índice dos trabalhos, seguidos da lista de projetos com filtros e janela de detalhes. Visual fashion e minimalista, em fonte sem serifa sobre fundo branco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF;
+  --ink:#0D0D0D;
+  --mute:#8A8A8A;
+  --line:#E3E3E3;
+  --card:#F0F0EF;
+  --sans:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.mute{color:var(--mute)}
+.wrap{padding:0 28px}
+
+/* barra superior fixa */
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;background:transparent;color:#fff;transition:color .3s;font-family:"Schibsted Grotesk",var(--sans);display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:14px;padding:18px 28px;font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.2;text-transform:none}
+.bar.past{color:var(--ink)}
+.bar nav{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.bar a:hover{text-decoration:underline;text-underline-offset:4px}
+.bar{flex-direction:row;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:14px 24px}
+.bar nav{width:100%}
+.bar .brand{align-self:center}
+.lang{all:unset;cursor:pointer;font:inherit;align-self:flex-end;text-transform:lowercase}
+.lang:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.back{position:absolute;top:18px;left:clamp(20px,3vw,28px);display:none;width:20px;height:20px;color:inherit;text-decoration:none!important}
+.back:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+body:has(#pview:not([hidden])) .back{display:inline-flex}
+.back svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* landing 1: capa */
+.cover{position:relative;min-height:min(88vh,860px);display:flex;flex-direction:column;justify-content:flex-start;padding:88px 28px 28px;gap:0;color:#fff;background:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.42)),url(bg.jpg) center/cover no-repeat}
+.cover .mute{color:rgba(255,255,255,.82)}
+.fishes{position:absolute;left:auto;right:clamp(28px,6vw,96px);top:calc(88px + clamp(60px,14vw,184px)*.92);transform:translateY(-50%);width:min(19vw,250px);aspect-ratio:1834/1203;pointer-events:none;z-index:0}
+.fishes img{position:absolute;height:auto;display:block;animation-timing-function:ease-in-out;animation-iteration-count:infinite;filter:brightness(0) saturate(100%) invert(84%) sepia(38%) saturate(1200%) hue-rotate(176deg) brightness(101%)}
+.fish-a{left:33.3%;top:0;width:66.7%;animation:swimA 5.5s}
+.fish-b{left:0;top:40.7%;width:61.2%;animation:swimB 6.5s}
+@keyframes swimA{0%{transform:translate(0,0) skewY(0deg)}25%{transform:translate(-12px,-6px) skewY(4deg)}50%{transform:translate(-24px,0) skewY(0deg)}75%{transform:translate(-12px,6px) skewY(-4deg)}100%{transform:translate(0,0) skewY(0deg)}}
+@keyframes swimB{0%{transform:translate(0,0) skewY(0deg)}25%{transform:translate(12px,6px) skewY(-4deg)}50%{transform:translate(24px,0) skewY(0deg)}75%{transform:translate(12px,-6px) skewY(4deg)}100%{transform:translate(0,0) skewY(0deg)}}
+@media (max-width:900px){.fishes{width:42vw}}
+
+.cover a:hover{text-decoration:underline;text-underline-offset:4px}
+.cover .line{display:flex;justify-content:flex-end;align-items:baseline;gap:.25em;font-family:"Schibsted Grotesk",var(--sans);font-size:clamp(22px,4.6vw,74px);font-weight:400;text-transform:none;letter-spacing:-.03em;line-height:1.05;text-align:right}
+.cover .line span:last-child{text-align:right}
+.cover .line.center{justify-content:flex-end}
+.cover .hero{position:relative;color:#A9D6F5;display:flex;flex-direction:column;align-items:flex-start;align-self:flex-end;text-align:left}
+.cover .hero .name{position:relative;z-index:1}
+.cover .name{display:flex;flex-direction:column;align-items:flex-start;text-align:left;font-family:"Schibsted Grotesk",var(--sans);font-size:clamp(60px,14vw,184px);font-weight:400;letter-spacing:-.04em;line-height:.92;text-transform:none}
+.cover .info{display:flex;flex-direction:column;align-items:flex-start;text-align:left;font-family:"Schibsted Grotesk",var(--sans);font-size:clamp(12px,1.2vw,15px);font-weight:600;letter-spacing:-.01em;line-height:1.3;margin-top:24px;text-transform:none}
+.cover .foot{display:flex;justify-content:space-between;margin-top:auto;font-family:"Schibsted Grotesk",var(--sans);font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.3;text-transform:none}
+
+.cover nav{margin-top:auto;display:flex;flex-wrap:wrap;gap:14px 24px;padding-top:48px;font-family:"Schibsted Grotesk",var(--sans);font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+
+/* landing 2: currículo */
+.cv{font-family:"Schibsted Grotesk",var(--sans)}
+.cv{border-top:1px solid var(--line);padding:28px 28px 96px;display:grid;grid-template-columns:260px 1fr 1fr;gap:56px;align-items:start}
+.portrait{background:none;padding:0;box-shadow:none;width:85%;position:relative}
+.portrait::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");mix-blend-mode:overlay;opacity:.45}
+
+.portrait img{filter:grayscale(1);display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top}
+.cv-name{margin:22px 0 8px;font-size:22px;font-weight:500;letter-spacing:-.01em}
+.cv-meta{font-size:12px;color:var(--mute);line-height:1.7}
+#contato{margin-top:28px}
+.cv h3{margin:0 0 14px;font-size:14px;font-weight:600;letter-spacing:-.01em;text-transform:none}
+.cv section+section{margin-top:44px}
+.cv p{margin:0 0 12px;max-width:40em;font-size:14px}
+.cv ul{list-style:none;margin:0;padding:0}
+.cv li{padding:9px 0;border-top:1px solid var(--line);font-size:13px}
+.cv li:last-child{border-bottom:1px solid var(--line)}
+.cv li .when{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.cv li .act{display:block;font-size:13px;color:var(--ink);margin-top:6px;line-height:1.5}
+.cv .skills li{border:0;padding:3px 0}
+.cv .skills{columns:1}
+.cv .col-r{display:grid;gap:44px}
+.dl{font-size:12px;color:var(--mute);display:block;margin-top:6px}
+.copy{all:unset;cursor:pointer;font-size:12px;text-decoration:underline;text-underline-offset:4px;margin-top:8px;display:inline-block}
+.copy:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+
+/* landing 3: conteúdo */
+.index{border-top:1px solid var(--line);padding:88px 28px 96px}
+.index .top{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:64px}
+.group{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;padding:20px 0;border-top:1px solid var(--line)}
+.group:last-child{border-bottom:1px solid var(--line)}
+.group h3{margin:0;font-size:clamp(20px,2.4vw,30px);font-weight:500;text-transform:none;letter-spacing:-.01em;display:flex;gap:18px;align-items:baseline}
+.group h3 small{font-size:12px;color:var(--mute);font-weight:400;letter-spacing:.04em}
+.group ul{list-style:none;margin:0;padding:0}
+.group li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.group li:last-child{border-bottom:0}
+.group li a:hover{text-decoration:underline;text-underline-offset:3px}
+.group li span{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* projetos */
+.projects{border-top:1px solid var(--line);padding:88px 28px 110px}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.phead h2{margin:0;font-size:clamp(30px,4.6vw,64px);font-weight:400;text-transform:none;letter-spacing:-.03em;line-height:.95}
+.filters{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:40px;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.filters button{all:unset;cursor:pointer;color:var(--mute);padding-bottom:3px;border-bottom:1px solid transparent}
+.filters button:hover{color:var(--ink)}
+.filters button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.filters button:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.grid{display:block}
+.pj{border-top:1px solid var(--line)}
+.pj:last-child{border-bottom:1px solid var(--line)}
+.pj-cover{all:unset;cursor:pointer;display:block;width:100%}
+.pj-cover:focus-visible{outline:1px solid var(--ink);outline-offset:-4px}
+.pj-cover .plate{width:100%;height:auto;aspect-ratio:16/9}
+.pj-cover .plate img{display:block;width:100%;height:100%;object-fit:cover}
+.pj-cover .cap{padding:6px 0 16px;margin-top:0;font-size:14px}
+.pview .tbtn{display:inline-block;margin-bottom:40px}
+.pview .pv-plate{margin-bottom:40px}
+.pview .pv-plate:empty{display:none}
+
+.pj-in{display:block;padding:24px 0 56px}
+.pj-top{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:start;margin-top:28px}
+.pj-text p{font-size:17px;line-height:1.5;margin:0 0 16px;max-width:36em}
+.pj-ficha{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 20px;font-size:14px;line-height:1.4}
+.pj-ficha dt{color:var(--mute)}
+.pj-ficha dd{margin:0}
+.pj-imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:40px}
+.pj-imgs img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+@media (max-width:900px){.pj-top{grid-template-columns:1fr;gap:28px}}
+.pj-in h3{margin:0;font-size:clamp(30px,4vw,56px);font-weight:400;letter-spacing:-.03em;line-height:1}
+.pj-in p{margin:0}
+.pj-in .role{color:var(--mute)}
+
+
+
+.card{all:unset;cursor:pointer;display:block}
+.card:focus-visible{outline:1px solid var(--ink);outline-offset:8px}
+.plate{display:block;aspect-ratio:4/5;background:var(--card);position:relative;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.plate::after{content:none;position:absolute;left:12px;bottom:10px;font-size:11px;color:var(--mute);letter-spacing:.06em}
+.card:hover .plate{transform:translateY(-3px)}
+.cap{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:13px}
+.cap .t{font-weight:500}
+.card:hover .t{text-decoration:underline;text-underline-offset:4px}
+.cap .m{color:var(--mute);white-space:nowrap}
+.card[hidden]{display:none}
+.plate img{display:block;width:100%;height:100%;object-fit:cover}
+
+
+/* pagina Quem Procura Acha */
+.qpa{border-top:1px solid var(--line);padding:28px 28px 110px}
+.qpa figure{margin:0}
+.qpa figcaption{margin-top:10px;font-size:12px;color:var(--mute);letter-spacing:.04em}
+.qpa img{display:block;width:100%;height:auto}
+.qpa-bar{display:flex;justify-content:space-between;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:64px}
+.qpa-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:48px}
+.qpa-head h2{margin:0;font-size:clamp(34px,5vw,72px);font-weight:400;text-transform:uppercase;letter-spacing:-.03em;line-height:.95}
+.qpa-head p{margin:0;font-size:14px;line-height:1.5}
+.qpa-hero{margin-bottom:40px}
+.qpa-slide{margin:0 0 4px;aspect-ratio:16/9;background:var(--card);overflow:hidden}
+.qpa-slide img{display:block;width:100%;height:100%;object-fit:cover}
+.qpa-hero img{background:var(--card)}
+.qpa-logos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:80px}
+.qpa-logos img{aspect-ratio:1/1;object-fit:contain;background:var(--card)}
+.qpa-logos .dark img{background:#000}
+.qpa-sys{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-bottom:80px;align-items:start}
+.qpa-sys h3,.qpa-posts h3{margin:0 0 20px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.qpa-palette ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.qpa-palette li{font-size:13px;display:grid;gap:6px}
+.qpa-palette small{color:var(--mute);font-size:12px}
+.sw{display:block;height:64px;width:100%}
+.qpa-tex img{aspect-ratio:1/1;object-fit:cover}
+.qpa-grid{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:8px;scrollbar-width:none}
+.qpa-grid::-webkit-scrollbar{display:none}
+.qpa-grid figure{flex:0 0 min(300px,72vw);scroll-snap-align:start;margin:0}
+.qpa-grid:focus-visible{outline:1px solid var(--ink);outline-offset:6px}
+.qpa-cbar{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:12px;margin-bottom:20px}
+.qpa-cbar span:last-child{display:flex;gap:20px}
+.qpa-grid img{aspect-ratio:4/5;object-fit:cover;background:var(--card)}
+.qpa-texs h3{margin:0 0 20px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.qpa-texgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.qpa-texgrid img{aspect-ratio:3/4;object-fit:cover;background:var(--card)}
+.cv{transition:max-height .7s cubic-bezier(.2,.7,.2,1),padding .7s ease;max-height:6000px;overflow:hidden}
+.cv.closed{max-height:0;padding-top:0;padding-bottom:0;border-top-color:transparent}
+[hidden]{display:none!important}
+.pview{padding:72px 28px 110px;border-top:1px solid var(--line)}
+.pv-wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;padding:56px 0;align-items:center}
+.pv-plate{background:var(--card);aspect-ratio:4/5;overflow:hidden}
+.pv-plate img{display:block;width:100%;height:100%;object-fit:cover}
+.pv-info{display:grid;gap:14px}
+.pv-info h1{margin:0;font-size:clamp(26px,3.4vw,44px);font-weight:400;letter-spacing:-.03em;line-height:1}
+.pv-info p{margin:0}
+#pmeta{margin-bottom:16px}
+#pmeta{text-align:left}
+#pmeta{text-align:left}
+.pv-info .role{color:var(--mute)}
+#pyear{text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.pv-info #pteam{font:inherit;font-size:13px;line-height:1.5;font-style:normal}
+.pview .dnav{padding:18px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+@media (max-width:900px){.pv-wrap{grid-template-columns:1fr;gap:28px}}
+.qpa-ess{display:grid;grid-template-columns:1fr 1fr;margin-bottom:80px;align-items:stretch}
+.qpa-ess .txt{background:#F4EFE8;padding:56px 48px}
+.qpa-ess .txt h3{margin:0 0 24px;font-size:clamp(30px,3.4vw,46px);font-weight:400;text-transform:none;letter-spacing:-.02em;line-height:1}
+.qpa-ess .txt p{margin:0;font-size:15px;line-height:1.6;max-width:28em}
+.qpa-ess .tags{list-style:none;margin:0;padding:56px 48px;background:#FAF3BE;display:grid;grid-template-columns:1fr 1fr;gap:40px 36px}
+.qpa-ess .tags li{position:relative;padding-left:34px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1.4}
+.qpa-ess .tags li::before{content:"";position:absolute;left:0;top:.2em;width:14px;height:14px;border-radius:50%;background:#0F0009}
+.qpa-logotxt{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:40px;font-size:14px;line-height:1.6}
+.qpa-logotxt p{margin:0}
+@media (max-width:900px){.qpa-ess,.qpa-logotxt{grid-template-columns:1fr}.qpa-ess .tags{grid-template-columns:1fr}}
+@media (max-width:900px){.qpa-head,.qpa-sys{grid-template-columns:1fr}.qpa-logos,.qpa-grid{grid-template-columns:1fr 1fr}}
+
+/* janela */
+dialog{border:0;padding:0;background:#fff;color:var(--ink);width:min(1040px,94vw);max-height:90vh;overflow:auto;position:relative}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dwrap{display:grid;grid-template-columns:1.2fr 1fr;gap:52px;padding:56px}
+.dplate{background:var(--card);aspect-ratio:4/5}
+.dinfo{align-self:center;display:grid;gap:14px}
+.dinfo h3{margin:0;font-size:clamp(24px,3vw,34px);font-weight:400;text-transform:none;letter-spacing:-.02em;line-height:1.05}
+.dinfo p{margin:0}
+.dinfo .role{color:var(--mute)}
+.dnav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 56px;border-top:1px solid var(--line)}
+.tbtn{all:unset;cursor:pointer;font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:6px 0;border-bottom:1px solid transparent}
+.tbtn:hover{border-bottom-color:var(--ink)}
+.tbtn:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.close{all:unset;cursor:pointer;position:absolute;top:20px;right:28px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px}
+.close:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+
+.contact{border-top:0;padding:88px 28px 96px}
+.contact h2{margin:0 0 28px;font-size:clamp(30px,4.6vw,64px);font-weight:400;text-transform:none;letter-spacing:-.03em;line-height:.95}
+.contact-mail{display:inline-block;font-size:clamp(20px,3vw,36px);letter-spacing:-.02em;text-decoration:underline;text-underline-offset:6px;word-break:break-all}
+.contact-mail:hover{opacity:.6}
+.social{display:flex;gap:20px;margin-top:40px}
+.social a{display:inline-flex;width:28px;height:28px;color:var(--ink)}
+.social a:hover{opacity:.6}
+.social svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:900px){.contact{padding:64px 20px 72px}}
+footer{border-top:1px solid var(--line);padding:24px 28px 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+
+@media (max-width:900px){
+  .cv{grid-template-columns:1fr;gap:44px;padding:20px 20px 64px}
+  .cv .col-r{gap:36px}
+  .group{grid-template-columns:1fr;gap:14px}
+  .index,.projects,.cover{padding-left:20px;padding-right:20px}
+  .bar{padding:14px 20px}
+  .bar nav{gap:14px}
+  .cover .line{flex-wrap:wrap;justify-content:space-between}
+  .cover .line span:last-child{text-align:left}
+  .dwrap{grid-template-columns:1fr;padding:40px 24px;gap:26px}
+  .dnav{padding:16px 24px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <a class="back" href="#inicio" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+  <a class="brand" href="#inicio">Portfólio</a>
+  <button class="lang" id="lang" type="button"><span>PT</span>/<span>EN</span></button>
+  <nav aria-label="Principal">
+    <a href="#sobre">Info</a>
+    
+    <a href="#projetos">Projetos</a>
+    <a href="#entre-contato">Contato</a>
+  </nav>
+</div>
+
+<!-- landing 1: capa -->
+<header class="cover" id="inicio">
+  <div class="fishes" aria-hidden="true"><img class="fish-a" src="fish-a.png" alt=""><img class="fish-b" src="fish-b.png" alt=""></div>
+  <div class="hero"><div class="name"><span>Isis</span><span>Lopes</span></div>
+    <div class="info"><span>Designer Gráfica</span><span>residente no Rio de Janeiro</span></div></div>
+  
+  
+  
+</header>
+
+<!-- landing 2: currículo -->
+<section class="cv closed" id="curriculo" aria-label="Sobre">
+  <div>
+    <div class="portrait"><img src="profile8.jpg" alt="Retrato de Isis Lopes em preto e branco"></div>
+    
+    
+    <p class="cv-meta" id="contato">Rio de Janeiro, RJ, Brasil<br><a href="mailto:isisloliv@gmail.com" style="text-decoration:underline;text-underline-offset:4px">isisloliv@gmail.com</a><br>+55 61 98625-2301</p>
+    
+  </div>
+
+  <div>
+    <section>
+      <h3>Sobre</h3>
+      <p>Designer gráfica e ilustradora com mais de oito anos de experiência em design editorial, identidade visual e comunicação para projetos culturais, sociais e corporativos.</p>
+      <p>Bacharel em Design com ênfase em Programação Visual pela Universidade de Brasília (UnB). Mestranda em Design na UFRJ, com pesquisa sobre o livro de artista.</p>
+    </section>
+
+    <section>
+      <h3>Formação</h3>
+      <ul>
+        <li>Mestrado em Design, Universidade Federal do Rio de Janeiro (UFRJ)<span class="when">2024 – em andamento</span><span class="when">Pesquisa: <em>O mistério da falha: práticas de fabulação e (i)materialidade digital no livro de artista</em></span></li>
+        <li>Bacharel em Design, Programação Visual, Universidade de Brasília (UnB)<span class="when">2016 – 2023</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>Experiência</h3>
+      <ul>
+        <li>Acadia.io · Designer gráfica freelancer<span class="when">2026 · Remoto</span></li>
+        <li>Revista Traços · Designer gráfica<span class="when">2024 – 2025 · Rio de Janeiro</span></li>
+        <li>NW2 · Designer gráfica freelancer<span class="when">2024 · Brasília</span></li>
+        
+        
+        <li>Grande Circular · Estagiária de design gráfico<span class="when">2020 – 2022 · Brasília</span></li>
+        <li>Tribunal de Contas da União · Estagiária de design gráfico<span class="when">2018 – 2019 · Brasília</span></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="col-r">
+    <section>
+      <h3>Competências</h3>
+      <ul class="skills">
+        <li>Design editorial e diagramação</li>
+        <li>Identidade visual e logotipos</li>
+        <li>Design gráfico para cinema e audiovisual</li>
+        <li>Ilustração e cartazes</li>
+        <li>Direção criativa</li>
+        
+      </ul>
+    </section>
+    
+        
+        
+    <section>
+      <h3>Cursos</h3>
+      <ul class="skills">
+        
+        
+        <li>O livro como objeto de arte e design · Gabriela Irigoyen · 2025</li>
+        
+        <li>Design do Livro (Bloco Gráfico) · Platô Studio · 2024</li>
+        <li>Práticas em Diagramação · Edições Chão da Feira · 2024</li>
+        <li>Produção Gráfica com Cecília Arbolave · Banca Tatuí · 2023</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>Oficinas</h3>
+      <ul class="skills">
+        <li>Fragmentos de Identidade: Autorretrato e Autoficção (ministrante, estágio docência no mestrado UFRJ)</li>
+      </ul>
+    </section>
+  </div>
+</section>
+
+
+<!-- projetos -->
+<section class="projects" id="projetos" aria-labelledby="t-pr">
+  <div class="phead">
+    <h2 id="t-pr">Projetos</h2>
+    
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="Filtrar projetos por categoria"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="pview" id="pview" aria-label="Projeto" hidden>
+  
+  <div class="pv-plate" id="pplate"></div>
+  <div class="pv-info">
+    
+    <h1 id="pttl"></h1>
+    <p class="mute" id="pyear"></p>
+    <p id="pdesc"></p>
+    <p id="pebook"></p>
+    <p id="pteam"></p>
+    
+    
+  </div>
+  <div class="pj-imgs" id="pimgs"></div>
+  <div class="dnav"><a class="tbtn" id="pprev" href="#">← Anterior</a><a class="tbtn" id="pnext" href="#">Próximo →</a></div>
+</section>
+
+<section class="qpa" id="qpa" aria-label="Quem Procura Acha" hidden>
+  
+  <header class="qpa-head">
+    <h2>Quem Procura Acha</h2>
+    <p><span class="mute">Atividades realizadas</span><br>Direção criativa e design</p>
+  </header>
+  <figure class="qpa-hero"><img src="qpa-completa.jpg" alt="Logo completa de Quem Procura Acha, em cores, sobre fundo branco"><figcaption>Logo completa</figcaption></figure>
+  <div class="qpa-logotxt"><p>A logo é um garimpo tipográfico. Cada letra da marca foi garimpada de uma tipografia diferente. A ideia é que cada letra tenha uma textura diferente.</p><p>QPA é a versão reduzida da marca, pensada para os contextos onde o nome completo não cabe, como o avatar do Instagram, o ícone do YouTube, stickers, etc.</p></div>
+  <div class="qpa-logos">
+    <figure><img src="qpa-reduzida.jpg" alt="Logo reduzida em cores"><figcaption>Logo reduzida</figcaption></figure>
+    <figure class="dark"><img src="qpa-completa-pb.jpg" alt="Logo completa em preto e branco"><figcaption>Versão P&amp;B · fundo preto</figcaption></figure>
+    <figure><img src="qpa-reduzida-pb.jpg" alt="Logo reduzida em preto e branco"><figcaption>Reduzida · P&amp;B</figcaption></figure>
+  </div>
+  <div class="qpa-sys">
+    <div class="qpa-palette">
+      <h3>Paleta de cores</h3>
+      <ul>
+        <li><span class="sw" style="background:#9e0a1a"></span><small>#9e0a1a · R158 G10 B26</small></li>
+        <li><span class="sw" style="background:#d44da2"></span><small>#d44da2 · R212 G77 B162</small></li>
+        <li><span class="sw" style="background:#098cad"></span><small>#098cad · R9 G140 B173</small></li>
+        <li><span class="sw" style="background:#b09254"></span><small>#b09254 · R176 G146 B84</small></li>
+        <li><span class="sw" style="background:#0e7553"></span><small>#0e7553 · R14 G117 B83</small></li>
+      </ul>
+    </div>
+    
+  </div>
+  <div class="qpa-posts">
+    <h3>Posts para redes sociais</h3>
+    <div class="qpa-cbar"><span id="qcount" class="mute"></span><span><button class="tbtn" id="qprev" type="button">← Anterior</button><button class="tbtn" id="qnext" type="button">Próximo →</button></span></div>
+    <div class="qpa-grid" id="qcar" tabindex="0">
+      <figure><img src="qpa-post-1.jpg" alt="Post convidando para conhecer a série"></figure>
+      <figure><img src="qpa-post-2.jpg" alt="Post com o desafio fashion e sustentável"></figure>
+      <figure><img src="qpa-post-3.jpg" alt="Post sobre editoriais de moda feitos de upcycling"></figure>
+      <figure><img src="qpa-post-4.jpg" alt="Post com os bastidores da gravação"></figure>
+    </div>
+  </div>
+</section>
+
+
+<section class="contact" id="entre-contato" aria-labelledby="t-ct">
+  <h2 id="t-ct">vamos conversar? :)</h2>
+  <a class="contact-mail" href="mailto:isisloliv@gmail.com">isisloliv@gmail.com</a>
+  <div class="social">
+    <a href="https://www.instagram.com/reptisis/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg></a>
+    <a href="https://www.linkedin.com/in/isis-lopes-668847182/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10.5v6M8 7.5v.01M12 16.5v-6M12 13c0-1.5 1-2.5 2.5-2.5S17 11.5 17 13v3.5"/></svg></a>
+  </div>
+</section>
+
+<footer id="contato-final">
+  <span>© 2026 Isis Lopes</span>
+  <a href="#inicio">Voltar ao topo</a>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dttl">
+  <button class="close" id="dclose" type="button">Fechar</button>
+  <div class="dwrap">
+    <div class="dplate" id="dplate"></div>
+    <div class="dinfo">
+      <p class="mute" id="dmeta"></p>
+      <h3 id="dttl"></h3>
+      <p class="role" id="drole"></p>
+      <p id="ddesc"></p>
+    </div>
+  </div>
+  <div class="dnav">
+    <button class="tbtn" id="dprev" type="button">← Anterior</button>
+    <span class="mute" id="dcount" style="font-size:12px"></span>
+    <button class="tbtn" id="dnext" type="button">Próximo →</button>
+  </div>
+</dialog>
+
+<script>
+const CATS=['Editorial','Identidade','Audiovisual','Exposição & oficinas','Outros'];
+let LANG='pt';
+const EN_CATS={Todos:'All',Editorial:'Editorial',Identidade:'Identity',Audiovisual:'Film & audiovisual','Exposição & oficinas':'Exhibitions & workshops',Outros:'Other'};
+const EN_P=[
+{d:'Layout and book design for the book from the Palavras Que Provocam workshop, in print and e-book versions. The illustrations in the publication were made by the students themselves, as part of the literary workshops, combining visual creation and written production.',p:'Layout and book design · workshop by André Santos'},
+{d:'Layout and design for issues v.4 n.1 and v.5 n.1.',p:'Layout and design'},
+{d:'Layout and design for the two-volume e-book by Ivan F. Neiva Filho.',p:'Layout and design'},
+{d:'Print and digital materials for the street magazine with social impact, part of the INSP network.',p:'Graphic designer'},
+{d:'Creative direction and design of the Quem Procura Acha identity, a YouTube series about fashion, sustainability and upcycling in the Federal District. The episodes cover the power of fashion, thrift-hunting tips and sustainability.',p:'Creative direction and design'},
+{d:'Social media posts, banners and ads for the clients Trubar and Fresh Thyme Market. Work developed during the period at the agency Acadia.io.',p:'Graphic designer, remote'},
+{d:'Film design, directed by Pedro B. Garcia and produced by Casadearroz.',p:'Film and audiovisual design'},
+{d:'Poster illustration for the film directed by Amanda Devulsky, produced by Casadearroz. Poster layout by Bloco Gráfico (SP).',p:'Poster illustration'},
+{d:'Graphic design for the exhibition by Ana Luisa Menezes, held from August to October 2025 at A Pilastra gallery in Brasília (DF).',p:'Graphic design for exhibition'},
+{d:'Graphic design for the Art Direction creation workshop, led by Denise Vieira.',p:'Graphic design for workshop'},
+{d:'[description to be added]',p:'[role to be added]'},
+{d:'[description to be added]',p:'[role to be added]'},
+{d:'[description to be added]',p:'[role to be added]'},
+{d:'[description to be added]',p:'[role to be added]'},
+{d:'[description to be added]',p:'[role to be added]'},
+{d:'[description to be added]',p:'[role to be added]'},
+{d:'[description to be added]',p:'[role to be added]'}
+];
+const PT_EN={'Currículo':'Resume','Projetos':'Projects','Contato':'Contact','Portfólio':'Portfolio','Designer Gráfica':'Graphic Designer','residente no Rio de Janeiro':'based in Rio de Janeiro','Copiar e-mail':'Copy e-mail','Sobre':'About','Formação':'Education','Experiência':'Experience','Competências':'Skills','Softwares':'Software','Idiomas':'Languages','Designer gráfica e ilustradora com mais de oito anos de experiência em design editorial, identidade visual e comunicação para projetos culturais, sociais e corporativos.':'Graphic designer and illustrator with over eight years of experience in editorial design, visual identity and communication for cultural, social and corporate projects.','Bacharel em Design com ênfase em Programação Visual pela Universidade de Brasília (UnB). Mestranda em Design na UFRJ, com pesquisa sobre o livro de artista.':'BA in Design with an emphasis on Visual Programming from the University of Brasília (UnB). Master\'s student in Design at UFRJ, researching the artist\'s book.','Mestrado em Design, Universidade Federal do Rio de Janeiro (UFRJ)':"Master's in Design, Federal University of Rio de Janeiro (UFRJ)",'2024 – em andamento':'2024 – present','Pesquisa:':'Research:','O mistério da falha: práticas de fabulação e (i)materialidade digital no livro de artista':"The mystery of failure: practices of fabulation and digital (im)materiality in the artist's book",'Pesquisa: O mistério da falha: práticas de fabulação e (i)materialidade digital no livro de artista':"Research: The mystery of failure: practices of fabulation and digital (im)materiality in the artist's book",'Bacharel em Design, Programação Visual, Universidade de Brasília (UnB)':'BA in Design, Visual Programming, University of Brasília (UnB)','Designer gráfica freelancer · Acadia.io':'Freelance graphic designer · Acadia.io','2026 · remoto':'2026 · remote','Acadia.io · Designer gráfica freelancer':'Acadia.io · Freelance graphic designer','Freelancer':'Freelancer','Revista Traços · Designer gráfica':'Revista Traços · Graphic designer','Grande Circular · Estagiária de design gráfico':'Grande Circular · Graphic design intern','Tribunal de Contas da União · Estagiária de design gráfico':'Federal Audit Court (TCU) · Graphic design intern','2023 – atual':'2023 – present','Designer gráfica · Revista Traços':'Graphic designer · Revista Traços','Designer gráfica freelancer · NW2':'Freelance graphic designer · NW2','Estagiária de design gráfico · Grande Circular':'Graphic design intern · Grande Circular','Estagiária de design gráfico · Tribunal de Contas da União':'Graphic design intern · Federal Audit Court (TCU)','Design editorial e diagramação':'Editorial design and layout','Identidade visual e logotipos':'Visual identity and logos','Design gráfico para cinema e audiovisual':'Graphic design for film and audiovisual','Ilustração e cartazes':'Illustration and posters','Direção criativa':'Creative direction','Projetos com IA generativa':'Projects with generative AI','Figma, Canva, Pacote Office':'Figma, Canva, Microsoft Office','Adobe Premiere':'Adobe Premiere','Português: nativo':'Portuguese: native','Inglês: avançado':'English: advanced','Espanhol: intermediário':'Spanish: intermediate','Voltar ao topo':'Back to top','Rio de Janeiro, RJ, Brasil':'Rio de Janeiro, RJ, Brazil','Designer gráfica freelancer · Acadia.io':'Freelance graphic designer · Acadia.io','2026 · Remoto':'2026 · Remote','NW2 · Designer gráfica freelancer':'NW2 · Freelance graphic designer','2024 · Brasília':'2024 · Brasília','2024 – 2025 · Rio de Janeiro':'2024 – 2025 · Rio de Janeiro','2020 – 2022 · Brasília':'2020 – 2022 · Brasília','2018 – 2019 · Brasília':'2018 – 2019 · Brasília','Tribunal de Contas da União · Estagiária de design gráfico':'Federal Audit Court (TCU) · Graphic design intern','Criação de posts para redes sociais, banners, anúncios e materiais de identidade visual para clientes como Amazon e Fresh Thyme Market.':'Creation of social media posts, banners, ads and visual identity materials for clients such as Amazon and Fresh Thyme Market.','Materiais gráficos e digitais, com conteúdos para redes sociais, peças de divulgação e materiais para eventos.':'Graphic and digital materials, with content for social media, promotional pieces and event materials.','Identidade visual, layouts e materiais de campanha para clientes como Ambev e Mary Kay.':'Visual identity, layouts and campaign materials for clients such as Ambev and Mary Kay.','Auxílio em identidade visual, projetos editoriais e webdesign para clientes como ISA, OICS, National Geographic e TerraFlor.':'Support with visual identity, editorial projects and web design for clients such as ISA, OICS, National Geographic and TerraFlor.','Apoio em comunicação visual e em projetos impressos e digitais.':'Support with visual communication and print and digital projects.','Fechar':'Close','← Anterior':'← Previous','Próximo →':'Next →','← Projetos':'← Projects','Webserie':'Web series','Atividades realizadas':'Activities','Direção criativa e design':'Creative direction and design','Identidade visual e direção criativa':'Visual identity and creative direction','Logo completa':'Full logo','Versão P&B · fundo preto':'B&W version · black background','Logo reduzida':'Reduced logo','Reduzida · P&B':'Reduced · B&W','Paleta de cores':'Color palette','Textura':'Texture','Posts para redes sociais':'Social media posts','Carmesim':'Crimson','Rosa':'Pink','Vinho':'Wine','Dourado':'Gold','Preto':'Black','Branco':'White','Convite à série':'Series invitation','Desafio fashion':'Fashion challenge','Editoriais de upcycling':'Upcycling editorials','Bastidores':'Behind the scenes','Texturas':'Textures','Essência da QPA':'QPA essence','A web série vive entre o cafofo e o comercial, entre o camp e o pop. A identidade carrega essa dualidade: algo que poderia ser cafona, mas foi repaginado.':'The web series lives between cafofo (cluttered home) and commercial, between camp and pop. The identity carries that duality: something that could be tacky, but was reworked.','Camp repaginado':'Reworked camp','Latinidade espiritual':'Spiritual latinidad','Queer comercial':'Commercial queer','Upcycling criativo':'Creative upcycling','Moda sustentável':'Sustainable fashion','Anti fast fashion':'Anti fast fashion','Video cast maximalista':'Maximalist video cast','Garimpo de brechó':'Thrift-store scavenging','Ver identidade completa':'See full identity','Entre em contato':'Get in touch','vamos conversar? :)':"let's talk? :)",'entre em contato! :)':'get in touch! :)','Início':'Home','A logo é um garimpo tipográfico. Cada letra da marca foi garimpada de uma tipografia diferente. A ideia é que cada letra tenha uma textura diferente.':'The logo is a typographic treasure hunt. Each letter of the mark was scavenged from a different typeface. The idea is that each letter has a different texture.','QPA é a versão reduzida da marca, pensada para os contextos onde o nome completo não cabe, como o avatar do Instagram, o ícone do YouTube, stickers, etc.':'QPA is the reduced version of the mark, made for contexts where the full name does not fit, such as the Instagram avatar, the YouTube icon, stickers, etc.'};
+function catLabel(c){return LANG==='en'?EN_CATS[c]:c;}
+function yearLabel(p){return LANG==='en'&&p.y==='Ano a confirmar'?'Year to be confirmed':p.y;}
+function setLang(l){
+  LANG=l;
+  document.documentElement.lang=l==='en'?'en':'pt-BR';
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  let n;
+  while((n=w.nextNode())){
+    if(n.parentElement&&n.parentElement.closest('script,style')) continue;
+    if(n._pt===undefined) n._pt=n.nodeValue;
+    const k=n._pt.trim();
+    n.nodeValue=(l==='en'&&PT_EN[k]!==undefined)?n._pt.replace(k,PT_EN[k]):n._pt;
+  }
+  document.querySelectorAll('#lang span').forEach((s,i)=>{s.style.opacity=((i===0)===(l==='pt'))?1:.45;});
+  renderFilters(); renderGrid();
+  renderPage();
+}
+const TODO='[descrição a preencher]', PAPEL='[papel a preencher]';
+const PROJ=[
+ {t:'Palavras Que Provocam',y:'2026',cat:'Editorial',d:'Diagramação e projeto gráfico do livro resultante da oficina Palavras Que Provocam, em versões impressa e e-book. As ilustrações presentes na publicação foram realizadas pelos próprios estudantes no contexto das oficinas literárias, integrando criação visual e produção textual.',p:'Diagramação e projeto gráfico · oficina de André Santos'},
+ {t:'Revista Petrel',y:'2022–2023',cat:'Editorial',d:'Diagramação e projeto gráfico dos números v.4 n.1 e v.5 n.1.',p:'Diagramação e projeto gráfico'},
+ {t:'Cadeias Globais de Suprimento',y:'2023',cat:'Editorial',d:'Diagramação e projeto gráfico do e-book em dois volumes, de Ivan F. Neiva Filho.',p:'Diagramação e projeto gráfico'},
+ {t:'Revista Traços',y:'2024–2025',cat:'Editorial',d:'Materiais gráficos e digitais para a revista de rua com impacto social, integrante da rede INSP.',p:'Designer gráfica'},
+ {t:'Quem Procura Acha',y:'2026',cat:'Identidade',d:'Direção criativa e design da identidade Quem Procura Acha, série para o YouTube sobre moda, sustentabilidade e upcycling no Distrito Federal. Os episódios abordam as potências da moda, dicas de garimpo e sustentabilidade.',p:'Direção criativa e design'},
+ {t:'Acadia.io',y:'2026',cat:'Identidade',d:'Posts para redes sociais, banners e anúncios para os clientes Trubar e Fresh Thyme Market. Trabalho desenvolvido durante o período na agência Acadia.io.',p:'Designer gráfica, remota'},
+ {t:'Caravana da Coragem',y:'2024',cat:'Audiovisual',d:'Design para cinema, com direção de Pedro B. Garcia e produção da Casadearroz.',p:'Design para cinema e audiovisual'},
+ {t:'Vermelho Bruto',y:'2022',cat:'Audiovisual',d:'Ilustração para cartaz do filme dirigido por Amanda Devulsky, com produção da Casadearroz. Diagramação do cartaz por Bloco Gráfico (SP).',p:'Ilustração de cartaz'},
+ {t:'Os filhotes aprendem a nadar',y:'2025',cat:'Exposição & oficinas',d:'Design gráfico para a exposição de Ana Luisa Menezes, realizada entre agosto e outubro de 2025 na galeria A Pilastra, em Brasília (DF).',p:'Design gráfico para exposição'},
+ {t:'Cinelaria',y:'2025',cat:'Exposição & oficinas',d:'Design gráfico para o ateliê de criação em Direção de Arte, conduzido por Denise Vieira.',p:'Design gráfico para oficina'},
+ {t:'Ursa',y:'2025',cat:'Identidade',d:'Cozinha autoral voltada à pesquisa sensorial e à experimentação gastronômica. Sem menu fixo, valoriza vegetais do cerrado em uma proposta vegetariana e vegana, e reúne uma curadoria de vinhos naturais de pequenos produtores brasileiros. A identidade traduz esses valores com cores primárias e tipografias manuais, em uma linguagem gráfica direta e contemporânea.',p:PAPEL},
+ {t:'Trukera',y:'2024',cat:'Identidade',d:TODO,p:PAPEL},
+ {t:'Queria ser vc',y:'2023',cat:'Outros',d:TODO,p:PAPEL},
+ {t:'Digital Love',y:'2022',cat:'Outros',d:'Digital Love é um ensaio, em 64 páginas, sobre como a autoimagem se constrói nas redes desde a juventude. Esta publicação foi desenvolvida como Trabalho de Conclusão de Curso em Design da Universidade de Brasília (UnB).',p:PAPEL},
+ {t:'Sirad-Isolados',y:'2022',cat:'Editorial',d:'Boletim informativo sobre desmatamento e garimpo em territórios indígenas isolados. Publicação realizada para o Instituto SocioAmbiental (ISA) pelo estúdio Grande Circular Design. O Boletim Sirad-Isolados monitora terras indígenas com presença de povos isolados e expõe pontos de garimpo, desmatamento ilegal e alertas nestes territórios. Para mais informações, acesse o site: https://www.socioambiental.org/',p:PAPEL},
+ 
+];
+PROJ.forEach((p,i)=>{p.en=EN_P[i];});
+// ocultados por enquanto (os dados continuam no código, para voltar é só tirar da lista)
+const OCULTOS=['Revista Traços','Revista Petrel','Queria ser vc','Cadeias Globais de Suprimento','Trukera','Caravana da Coragem','Cinelaria'];
+for(let k=PROJ.length-1;k>=0;k--) if(OCULTOS.includes(PROJ[k].t)) PROJ.splice(k,1);
+PROJ.sort((a,b)=>(parseInt(b.y,10)-parseInt(a.y,10))||((b.t==='Quem Procura Acha')-(a.t==='Quem Procura Acha')));
+// numera por categoria: 01.1, 01.2 ...
+const catIndex={}; CATS.forEach((c,i)=>catIndex[c]=i+1);
+const counter={};
+PROJ.forEach((p,i)=>{ counter[p.cat]=(counter[p.cat]||0)+1; p.n=String(catIndex[p.cat]).padStart(2,'0')+'.'+counter[p.cat]; p.id='p'+i; });
+
+const navMove=document.querySelector('.bar nav');
+document.querySelector('.cover').appendChild(navMove);
+
+let cur='Todos', list=[], idx=0;
+const $=id=>document.getElementById(id);
+
+
+function renderFilters(){
+  const all=['Todos',...CATS];
+  $('filters').innerHTML=all.map(c=>{
+    const n=c==='Todos'?PROJ.length:PROJ.filter(p=>p.cat===c).length;
+    return `<button type="button" aria-pressed="${c===cur}" data-c="${c}">${catLabel(c)} ${n}</button>`;
+  }).join('');
+}
+const PLATE_IMG={'Ursa':'ursa-capa2.jpg','Vermelho Bruto':'vb-capa.jpg','Quem Procura Acha':'qpa-capa-wide.jpg','Acadia.io':'pqp-ac4.jpg','Palavras Que Provocam':'pqp-v2-1.jpg','Os filhotes aprendem a nadar':'fil-5.jpg','Digital Love':'dl-3.jpg','Sirad-Isolados':'sr-capa2.jpg'};
+let gi=0;
+function renderGrid(){
+  list=PROJ.filter(p=>cur==='Todos'||p.cat===cur);
+
+  
+const L=LANG==='en'?{y:'Year',c:'Category',r:'Role'}:{y:'Ano',c:'Categoria',r:'Função'};
+
+  $('grid').innerHTML=list.map(p=>`
+    <article class="pj" data-id="${p.id}">
+      <button class="pj-cover" type="button" aria-expanded="false">
+        <span class="plate" data-n="${p.n}">${PLATE_IMG[p.t]?'<img src="'+PLATE_IMG[p.t]+'" alt=""'+(p.t==='Sirad-Isolados'?' style="object-position:50% 100%"':'')+'>':''}</span>
+        <span class="cap"><span class="t">${p.t}</span><span class="m">${yearLabel(p)}</span></span>
+      </button>
+      
+      
+    </article>`).join('');
+}
+const PJ_IMGS={'Ursa':['pqp-ursa1.jpg','vb-ursa4.jpg','vb-ursa6.jpg','vb-ursa3.jpg','vb-ursa5.jpg','vb-ursa7.jpg'],'Vermelho Bruto':['vb-1.jpg','vb-2.jpg'],'Acadia.io':['pqp-ac2.jpg','pqp-ac3.jpg','pqp-ac4.jpg'],'Palavras Que Provocam':['pqp-logo2.jpg','pqp-paleta3.jpg','pqp-v2-1.jpg','pqp-v2-2.jpg','pqp-v2-3.jpg','pqp-v2-4.jpg'],'Os filhotes aprendem a nadar':['fil-0.jpg','fil-5.jpg','fil-1.jpg','fil-2.jpg','fil-3.jpg','fil-4.jpg','fil-gif.gif'],'Digital Love':['dl-7.jpg','dl-1.jpg','dl-2.jpg','dl-4.jpg','dl-5.jpg','dl-6.jpg','dl-8.jpg','dl-9.jpg'],'Sirad-Isolados':['sr-3.jpg','sr-1.jpg','sr-2.jpg','sr-4.jpg']};
+function fill(){
+  const p=list[idx];
+  const e=p.en;
+  $('dmeta').textContent=`${p.n} · ${catLabel(p.cat)}`;
+  $('dttl').textContent=p.t;
+  $('drole').textContent=LANG==='en'?e.p:p.p;
+  $('ddesc').textContent=LANG==='en'?e.d:p.d;
+  $('dcount').textContent=`${idx+1} / ${list.length}`;
+}
+function open(id){
+  const el=document.querySelector(`.pj[data-id="${id}"]`);
+  if(!el) return;
+  const on=el.classList.toggle('open');
+  el.querySelector('.pj-cover').setAttribute('aria-expanded',on);
+}
+function renderPage(){
+  const h=location.hash.slice(1);
+  const i=PROJ.findIndex(x=>x.id===h);
+  if(i<0) return;
+  const p=PROJ[i], e=p.en, n=PROJ.length;
+  
+  $('pttl').textContent=p.t;
+  $('pyear').textContent=yearLabel(p)+' · '+catLabel(p.cat);
+  $('pdesc').textContent=LANG==='en'?e.d:p.d;
+  if(p.t==='Sirad-Isolados'&&LANG!=='en') $('pdesc').innerHTML='Boletim informativo sobre desmatamento e garimpo em territórios indígenas isolados. Publicação realizada para o Instituto SocioAmbiental (ISA) pelo estúdio Grande Circular Design. O Boletim Sirad-Isolados monitora terras indígenas com presença de povos isolados e expõe pontos de garimpo, desmatamento ilegal e alertas nestes territórios. Para mais informações, <a href="https://www.socioambiental.org/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:4px">acesse o site</a>.';
+  $('pebook').innerHTML=p.t==='Palavras Que Provocam'?(LANG==='en'?'To access the e-book version, <a href="https://linktr.ee/palavrasqueprovocam" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:4px">click here</a>.':'Para acessar a versão em e-book, <a href="https://linktr.ee/palavrasqueprovocam" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:4px">clique aqui</a>.'):'';
+  if(p.t==='Digital Love') $('pebook').innerHTML=LANG==='en'?'To access the monograph PDF, <a href="https://artedesignvida.eba.ufrj.br/portfolio-item/digital-love-isis-lopes/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:4px">click here</a>.':'Para acessar o pdf da monografia, <a href="https://artedesignvida.eba.ufrj.br/portfolio-item/digital-love-isis-lopes/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:4px">clique aqui</a>.';
+  if(p.t==='Os filhotes aprendem a nadar') $('pebook').innerHTML=LANG==='en'?'Access the exhibition digital catalog <a href="https://www.yumpu.com/pt/document/view/70886686/catalogo-da-exposicao-os-filhotes-aprendem-a-nadar" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:4px">here</a>.':'Acesse o catálogo digital da exposição <a href="https://www.yumpu.com/pt/document/view/70886686/catalogo-da-exposicao-os-filhotes-aprendem-a-nadar" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:4px">aqui</a>.';
+  const isQPA=p.t==='Quem Procura Acha';
+  $('pplate').innerHTML='';
+  const FAC=LANG==='en'?'This project was carried out with funds from the Federal District Culture Support Fund (FAC-DF).':'Este projeto foi realizado com recursos do Fundo de Apoio à Cultura do Distrito Federal.';
+  $('pteam').innerHTML=isQPA?(LANG==='en'?'Production: Avera Filmes<br>Support: Granulado<br>Project carried out with the Federal District Culture Support Fund (FAC-DF)':'Realização: Avera Filmes<br>Apoio: Granulado<br>Projeto realizado com o Fundo de Apoio à Cultura do Distrito Federal (FAC-DF)'):p.t==='Palavras Que Provocam'?(LANG==='en'?'Credits:<br>André Pereira dos Santos · General coordinator<br>Gabriela Rabêlo de Araújo · Logistics coordinator<br>Isis Lopes de Oliveira · Designer<br>João Gustavo Borges Marques · Text proofreader<br>Maíra Valério Coutinho · Editorial coordinator, text curator and workshop instructor<br>Sabiá Canuto · Text curator and workshop instructor<br>Tiago Cardoso Alves · Communication coordinator':'Ficha técnica:<br>André Pereira dos Santos · Coordenador geral<br>Gabriela Rabêlo de Araújo · Coordenadora logística<br>Isis Lopes de Oliveira · Designer<br>João Gustavo Borges Marques · Revisor de textos<br>Maíra Valério Coutinho · Coordenadora editorial, curadora de textos e instrutora de oficinas<br>Sabiá Canuto · Curador de textos e instrutor de oficinas<br>Tiago Cardoso Alves · Coordenador de comunicação')+'<br><br><em>'+FAC+'</em>':p.t==='Os filhotes aprendem a nadar'?'Ficha técnica:<br>Galeria · A Pilastra<br>Curadoria · Elisa Freitas e Silvino Mendonça<br>Produção executiva · Raíssa Vilela e Pedro Araujo<br>Acompanhamento crítico · André Penteado<br>Expografia e montagem · Fred Monteiro<br>Produção de cenografia · Vitor Gonçalves e Anna Santoro<br>Design gráfico · Isis Lopes<br>Comunicação · Hai Co.<br>Assessoria de comunicação · Ana Júlia Tolentino<br>Cobertura fotográfica · Lucas Basílio<br>Produção · Avera e Ana Aguera<br><br><em>'+FAC+'</em>':'';
+  
+  if(p.t==='Ursa') $('pteam').innerHTML=LANG==='en'?'Photos · Lucas Basílio':'Fotos · Lucas Basílio';
+  $('pimgs').innerHTML=(isQPA?'<figure class="qpa-slide" style="grid-column:1/-1"><img src="qpa-slideshow.gif" alt="Sequência de imagens da identidade visual de Quem Procura Acha"></figure><figure class="qpa-slide" style="grid-column:1/-1"><img src="qpa-logos.jpg" alt="Logo completa de Quem Procura Acha em versão colorida e em preto e branco"></figure><figure class="qpa-slide" style="grid-column:1/-1"><img src="qpa-paleta.jpg" alt="Paleta de cores de Quem Procura Acha"></figure><figure class="qpa-slide" style="grid-column:1/-1"><img src="qpa-texturas.jpg" alt="Texturas da identidade de Quem Procura Acha em seis cores"></figure><figure class="qpa-slide" style="grid-column:1/-1"><img src="qpa-trio.jpg" alt="Três posts da série Quem Procura Acha no Instagram"></figure><figure class="qpa-slide" style="grid-column:1/-1"><img src="qpa-video.gif" alt="Vídeo em loop da identidade de Quem Procura Acha"></figure>':'')+(PJ_IMGS[p.t]||[]).map(s=>(s.startsWith('fil-')||s.startsWith('dl-')||s.startsWith('sr-')||s.startsWith('vb-'))?`<img src="${s}" alt="" style="grid-column:1/-1;width:100%;height:auto;aspect-ratio:auto">`:s.startsWith('pqp-')?`<figure class="qpa-slide" style="grid-column:1/-1"><img src="${s}" alt=""></figure>`:`<img src="${s}" alt="">`).join('');
+  
+  $('pprev').href='#'+PROJ[(i-1+n)%n].id;
+  $('pnext').href='#'+PROJ[(i+1)%n].id;
+}
+function route(){
+  const h=location.hash.slice(1);
+  const p=PROJ.find(x=>x.id===h);
+  const landing=['.cover','.cv','.projects','.contact','footer'].map(s=>document.querySelector(s));
+  if(PROJ.some(x=>x.id===h)){
+    ['.cover','.cv','.projects','.qpa','.contact'].forEach(s=>document.querySelector(s).hidden=true);
+    document.getElementById('pview').hidden=false;
+    renderPage();
+    window.scrollTo(0,0);
+    return;
+  }
+  document.getElementById('pview').hidden=true;
+  if(h==='qpa'){
+    landing.forEach(el=>el.hidden=!el.matches('.qpa,footer'));
+    window.scrollTo(0,0);
+    return;
+  }
+  landing.forEach(el=>el.hidden=false);
+  const el=h==='sobre'?null:(h?document.getElementById(h):null);
+  if(el) el.scrollIntoView(); else if(!h) window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+route();
+function dlgStep(n){ idx=(idx+n+list.length)%list.length; fill(); }
+
+$('filters').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-c]'); if(!b) return;
+  cur=b.dataset.c; gi=0; renderFilters(); renderGrid();
+});
+$('grid').addEventListener('click',e=>{
+  const b=e.target.closest('.pj-cover'); if(!b) return;
+  location.hash=b.parentElement.dataset.id;
+});
+const cvEl=document.getElementById('curriculo');
+document.querySelectorAll('a[href="#sobre"]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  cvEl.classList.toggle('closed');
+  if(!cvEl.classList.contains('closed')) cvEl.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+$('dprev').onclick=()=>dlgStep(-1);
+$('dnext').onclick=()=>dlgStep(1);
+$('dclose').onclick=()=>$('dlg').close();
+$('dlg').addEventListener('click',e=>{ if(e.target===$('dlg')) $('dlg').close(); });
+$('dlg').addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'){e.preventDefault();dlgStep(-1);}
+  if(e.key==='ArrowRight'){e.preventDefault();dlgStep(1);}
+});
+if($('copy'))$('copy').addEventListener('click',async()=>{
+  const b=$('copy'), mail='isisloliv@gmail.com';
+  try{ await navigator.clipboard.writeText(mail); b.textContent=LANG==='en'?'E-mail copied':'E-mail copiado'; }
+  catch(err){ b.textContent=mail; }
+});
+
+document.querySelectorAll('#lang span').forEach((s,i)=>{s.style.opacity=i===0?1:.45;});
+renderFilters(); renderGrid();
+document.getElementById('lang').addEventListener('click',()=>setLang(LANG==='en'?'pt':'en'));
+const car=$('qcar'), figs=[...car.children];
+function qStep(n){ const w=figs.length>1?figs[1].offsetLeft-figs[0].offsetLeft:figs[0].offsetWidth; car.scrollBy({left:n*w,behavior:'smooth'}); }
+function qCount(){ const w=figs.length>1?figs[1].offsetLeft-figs[0].offsetLeft:1; const i=Math.round(car.scrollLeft/w); $('qcount').textContent=`${Math.min(i+1,figs.length)} / ${figs.length}`; }
+$('qprev').onclick=()=>qStep(-1);
+$('qnext').onclick=()=>qStep(1);
+car.addEventListener('scroll',qCount,{passive:true});
+car.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft'){e.preventDefault();qStep(-1);} if(e.key==='ArrowRight'){e.preventDefault();qStep(1);} });
+qCount();
+const bar=document.querySelector('.bar'), cvTop=()=>document.querySelector('.cover').offsetHeight-60;
+const fishesEl=document.querySelector('.fishes');
+let cvAuto=false;
+window.addEventListener('scroll',()=>{ if(!cvAuto && window.scrollY>cvTop()){ cvAuto=true; cvEl.classList.remove('closed'); } },{passive:true});
+window.addEventListener('scroll',()=>{bar.classList.toggle('past',window.scrollY>cvTop());fishesEl.classList.toggle('past',document.querySelector('.cover').getBoundingClientRect().bottom<=fishesEl.getBoundingClientRect().top);},{passive:true});
+</script>
+</body>
+</html>
